@@ -41,7 +41,7 @@ namespace MvcCreditApp.Models
                     Sum = 500000,
                     Procent = 19
                 });
-                // можно использовать метод AddRange
+                
                 context.Credits.AddRange(
                 new Credit
                 {

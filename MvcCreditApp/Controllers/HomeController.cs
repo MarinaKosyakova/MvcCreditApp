@@ -16,21 +16,21 @@ namespace MvcCreditApp.Controllers
             db = context;
         }
 
-        // 1. Вспомогательный метод для получения списка кредитов
+        
         private void GiveCredits()
         {
             var allCredits = db.Credits.ToList<Credit>();
             ViewBag.Credits = allCredits;
         }
 
-        // 2. Обновленный метод Index, использующий вспомогательный метод
+        
         public IActionResult Index()
         {
             GiveCredits();
             return View();
         }
 
-        // 3.а. Метод CreateBid для GET-запроса
+        
         [HttpGet]
         public ActionResult CreateBid()
         {
@@ -40,17 +40,29 @@ namespace MvcCreditApp.Controllers
             return View();
         }
 
-        // 3.б. Метод CreateBid для POST-запроса
+        
         [HttpPost]
-        public string CreateBid(Bid newBid)
+        public IActionResult CreateBid(Bid newBid) 
         {
             newBid.bidDate = DateTime.Now;
-            // Добавляем новую заявку в БД
-            db.Bids.Add(newBid);
-            // Сохраняем в БД все изменения
-            db.SaveChanges();
 
-            return "Спасибо, " + newBid.Name + ", за выбор нашего банка. Ваша заявка будет рассмотрена в течении 10 дней.";
+            
+            if (ModelState.IsValid)
+            {
+                
+                db.Bids.Add(newBid);
+                db.SaveChanges();
+
+                return Content("Спасибо, " + newBid.Name + ", за выбор нашего банка. Ваша заявка будет рассмотрена в течении 10 дней.");
+            }
+
+            
+            GiveCredits(); 
+            var allBids = db.Bids.ToList<Bid>();
+            ViewBag.Bids = allBids;
+
+            
+            return View(newBid);
         }
 
         public IActionResult Privacy()

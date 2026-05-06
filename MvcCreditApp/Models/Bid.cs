@@ -1,15 +1,27 @@
-﻿namespace MvcCreditApp.Models
+﻿using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+
+namespace MvcCreditApp.Models
 {
     public class Bid
     {
         // ID заявки
         public virtual int BidId { get; set; }
+
         // Имя заявителя
-        public virtual string Name { get; set; }
+        [Required(ErrorMessage = "Пожалуйста, введите ваше имя")]
+        [DisplayName("Имя заявителя")]
+        public virtual string? Name { get; set; } 
+
         // Название кредита
-        public virtual string CreditHead { get; set; }
+        [Required(ErrorMessage = "Выберите программу кредитования")]
+        [DisplayName("Название кредита")]
+        public virtual string? CreditHead { get; set; } 
+
         // Дата подачи заявки
+        [DisplayName("Дата подачи заявки")]
+        [DataType(DataType.DateTime)]
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yy}")]
         public virtual DateTime bidDate { get; set; }
     }
-
 }

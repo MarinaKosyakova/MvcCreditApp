@@ -1,0 +1,46 @@
+﻿@model MvcCreditApp.Models.Bid
+
+@{
+    ViewBag.Title = "Редактирование заявки";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Редактирование заявки</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <fieldset>
+        <legend>Заявка</legend>
+
+        @* Скрытое поле для ID, чтобы не потерять связь с записью *@
+        @Html.HiddenFor(model => model.BidId)
+
+        <div class="editor-label">Имя заявителя</div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Name)
+            @Html.ValidationMessageFor(model => model.Name)
+        </div>
+
+        <div class="editor-label">Тип кредита</div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.CreditHead)
+            @Html.ValidationMessageFor(model => model.CreditHead)
+        </div>
+
+        <div class="editor-label">Дата заявки</div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.bidDate)
+            @Html.ValidationMessageFor(model => model.bidDate)
+        </div>
+
+        <p>
+            <input type="submit" value="Сохранить" />
+        </p>
+    </fieldset>
+}
+
+<div>
+    @Html.ActionLink("Вернуться в список", "Index")
+</div>
